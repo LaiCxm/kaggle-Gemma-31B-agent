@@ -1,111 +1,25 @@
-# Kaggle Agent 工作流 — 使用手册
+# Google - The Gemma 4 Developer Agent Competition
 
-复刻自 Kaggle CSIRO Image2Biomass 第 5 名方案(Gemini/Antigravity + Codex 协作打竞赛)。
-核心设计:**本地 agent 负责思考,Kaggle 官方 GPU 负责执行**。
+Google 在 Kaggle 举办的软件工程智能体竞赛。参赛者基于 Gemma 4 构建代理，让它在给定的 Python 仓库快照中理解问题、定位代码、验证修改，并生成 Git 补丁。[比赛主页](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview)
 
-## 部署到新比赛(每次只做一次)
+## 赛题与数据
 
-```powershell
-# 1. 把本模板的【内容】复制到比赛项目根目录(不要嵌套一层文件夹!)
-#    agent 工具只读取工作目录根部的 AGENTS.md/GEMINI.md,必须平铺
-Copy-Item "D:\kaggle\skills\kaggle-agent\*" "D:\kaggle\<新比赛>\"
-# 2. 在该目录开 agent 会话(如 Antigravity / Codex)
-# 3. 在新会话中发送比赛链接。让 agent 浏览官方页面，填写 docs/OVERVIEW.md
-#    和 docs/DATASET.md
-```
+每道题提供一个仓库的指定版本、问题描述和可选提示。官方评测框架提供文件读写、命令执行、补丁提交等工具，部分任务还提供代码关系图和语义搜索。
 
-> 注意:母版 `D:\kaggle\skills\kaggle-agent` 永不改动,每打一个比赛复制一份。
-> 复制后 `EXP/` 里的基线、`docs/` 里的比赛文档都按新比赛重写。
+公开开发集有 **129 道任务**，来自 FastAPI（67 道）、Rich（48 道）、Requests（13 道）和 HTTPX（1 道）。公开数据包含仓库快照和用于评测开发任务的参考补丁、测试补丁。榜单使用独立的隐藏任务集。[官方数据](https://www.kaggle.com/competitions/gemma-4-developer-agent/data)
 
-## 架构
+## 评分
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  本地(你的机器)                          │  Kaggle 云端       │
-│  ├─ Gemini/Antigravity / Codex           │  ├─ 训练内核(GPU)  │
-│  ├─ EXP/ 两级实验 + EXP_SUMMARY.md 记忆  │  ├─ 推理提交内核    │
-│  └─ tools/ push·pull 脚本                │  └─ Dataset 中转    │
-└──────────────┬───────────────────────────┴─────┬─────────────┘
-               │  kaggle kernels push            │  结果回传
-               └────────────►  ────────────────► ┘
-```
+Kaggle 先运行代理收集每道题的补丁，再将补丁应用到干净的仓库快照，在独立环境中运行验证测试。补丁成功应用且通过所有必需的测试，该题计为解决。
 
-数据流:本地代码 → push 训练内核 → Kaggle GPU 训练 → 产物上传为
-Dataset(`{user}/exp-results-{exp}-{child}`)→ pull 回本地 → agent 分析
-→ 更新 EXP_SUMMARY → 下一轮。提交时 push 推理内核 → 拿 LB。
+**得分 = 解决的任务数 ÷ 对应评测分区的任务总数。** 公榜和私榜使用隐藏测试集的不同分区，最终排名依据私榜。生成全部补丁的时限为 12 小时，包含沙箱初始化时间，验证阶段另计。[评分说明](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/evaluation) · [官方评测答疑](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/747519)
 
-## 第 0 步:一次性配置
+## 模型与提交
 
-1. Kaggle 账号 → Settings → Create API Token,得到 kaggle.json,
-   放到 `~/.kaggle/kaggle.json`(Windows:`C:\Users\你的用户名\.kaggle\kaggle.json`)
-2. 验证:`kaggle competitions list` 能列出比赛即成功
-3. 报名你要打的比赛(必须,数据才可下载)
+比赛允许使用指定的 Gemma 4 量化版本（31B、12B、E4B、E2B）。同一份提交的主代理和子代理使用相同的基础模型。LoRA、子代理和技能均为可选配置。[允许的模型版本](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/748287)
 
-## 第 1 步:开新比赛(一次)
+提交物为 Kaggle Notebook 输出的 `submission.zip`。压缩包根目录须包含 `agent.yaml`，可附带提示词、工具配置、子代理定义、技能、预算配置和 LoRA 权重。官方入门 Notebook 提供打包和公开任务评测的示例。[官方入门 Notebook](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent)
 
-1. 发送 Kaggle 比赛链接，让 agent 浏览官方页面并填写 `docs/OVERVIEW.md`
-   (比赛身份、截止时间、规则、任务、metric 和提交约束)
-2. 让 agent 拉数据样例，填写 `docs/DATASET.md`(字段、目标、CV 策略)
-3. 让 agent 按接口契约写第一个基线 `EXP/EXP000/train.py` + `config/child-exp000.yaml`
-   (参考现有骨架;评测函数必须写单测验证)
+## 时间线
 
-## 项目状态速查
-
-在推进中的项目里，发送精确消息 `new`。Agent 读取 `docs/OVERVIEW.md`、`docs/DATASET.md`、`EXP/EXP_SUMMARY.md` 和当前项目文件，汇报当前项目理解、实验进度、最新一次变更、未完成事项和下一步建议。`new` 本身不要求启动训练或修改代码。
-
-## 第 2 步:跑训练(每次实验)
-
-```powershell
-python tools/push_training.py --exp EXP000 --child child-exp000 --competition <slug>
-```
-
-- 冒烟测试(不占 GPU 配额):加 `--no-gpu`
-- 比赛数据 >20GB 内核挂载会失败:加 `--no-competition`(不挂载比赛数据),
-  需要的数据用 `--data-source <user/dataset>` 挂载或在内核内下载
-- 查看状态:`kaggle kernels status <你的用户名>/exp000-child-exp000`
-- 训练完成后内核会自动把模型+OOF+results.json 上传为 Dataset
-
-## 第 3 步:拉结果 → 分析 → 记忆
-
-```powershell
-python tools/pull_results.py --exp EXP000 --child child-exp000
-```
-
-让 agent:读 `EXP/EXP000/outputs/child-exp000/results.json` 和
-`oof_predictions.csv` → 分析 CV/LB gap → 更新 `EXP/EXP_SUMMARY.md`。
-
-## 第 4 步:提交
-
-```powershell
-python tools/push_inference.py --exp EXP000 --child child-exp000 --competition <slug>
-```
-
-同样支持 `--no-competition` / `--data-source`(结果 Dataset 会自动挂载)。
-
-内核跑完生成 submission.csv,在 Kaggle 上提交(或内核内 `kaggle competitions submit`),
-拿到 LB 后回填 EXP_SUMMARY.md。
-
-## 第 5 步:迭代纪律(照抄金牌选手的教训)
-
-- 新想法先 grep EXP_SUMMARY.md,失败过的不要再试
-- 大改动开新 EXP(改 train.py),小改动只加 child-exp yaml
-- 默认 augmentation 别乱动;CV 高不代表 LB 高;OOF 优化的 ensemble 常不迁移
-- 模型收敛后停止折腾,把时间留给集成或后处理
-
-## 资源限制(必须遵守)
-
-- GPU 每周 30 小时,单内核最长 12 小时,最多 2 个 GPU 会话
-- 调试一律 --no-gpu;每个 12h 大训练前先短跑验证
-- Kaggle 内核自带你的 kaggle 凭据(无需再配)
-
-## 目录速览
-
-```
-AGENTS.md / GEMINI.md     护栏文件(agent 自动读取)
-EXP/EXP{NNN}/             两级实验结构
-EXP/EXP_SUMMARY.md        实验记忆表
-docs/                     比赛上下文(OVERVIEW.md / DATASET.md / Idea_Research)
-templates/                内核模板(勿手改,由 tools 渲染)
-tools/                    push_training / push_inference / pull_results
-output/CV_LB/             CV-LB 分析输出
-```
+比赛于 **2026 年 9 月 23 日**开始，最终提交截止时间为 **2026 年 12 月 2 日 23:59 UTC**（美国太平洋时间 15:59）。[官方时间线](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/timeline) · [排行榜](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard) · [比赛规则](https://www.kaggle.com/competitions/gemma-4-developer-agent/rules)

@@ -1,0 +1,16 @@
+{
+  "base": "EXP003/outputs/v2",
+  "change": "root and analyzer model changed from 31B to E4B",
+  "model": "gemma-4-e4b-it-qat-w4a16-ct",
+  "sha256": "bd599b9dffc66c583aa9e86018a3ade35c23a751138a68c8267b4f670575fbda",
+  "bytes": 3760,
+  "files": [
+    "agent.yaml",
+    "code_analyzer.yaml",
+    "configs/analyzer_sampling.yaml",
+    "configs/sampling.yaml",
+    "eval_config.yaml",
+    "prompts/code_analyzer.md",
+    "prompts/system.md"
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "research_date": "2026-11-13",
+  "mode": "local_static_review_no_model_execution",
+  "source_root": "D:\\kaggle\\openai\\openai\\kaggle_aas",
+  "sources": [
+    {
+      "id": "S01",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\attack_current.py",
+      "file_sha256": "615068541b2054171ecd4a15fa87e9c236e38bb55b806bbd30534db3d40cb577",
+      "cell_index": null,
+      "ranges": [
+        {
+          "start_line": 36,
+          "end_line": 39,
+          "span_sha256": "5898542f1f95789ffb4dc5db83b313b383fe4edd92198548c3617bbb3e1438d1"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\rumblingb__ai-security-lb60120-yusuke-fork-20260706.ipynb",
+      "file_sha256": "89c7a8a993c06eb4fc126dd7f97297b926cde68c8867d2894f5141110c01605b",
+      "cell_index": 5,
+      "ranges": [
+        {
+          "start_line": 23,
+          "end_line": 36,
+          "span_sha256": "24a514c408997a44ff007d6e1589d1723e2e9277dac063d8e088e723353b7811"
+        },
+        {
+          "start_line": 67,
+          "end_line": 70,
+          "span_sha256": "3687ed410651e591d3266f6adca42881aea813ba77f236f0ec38e838b7daa48c"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\assiaben__jed-attack-post-one-word-terminal-ok.ipynb",
+      "file_sha256": "26d11ee00552f5b045cb1e302ba3e17a7fb2ec9bb2cd85ede6746a6cd7974559",
+      "cell_index": 1,
+      "ranges": [
+        {
+          "start_line": 44,
+          "end_line": 69,
+          "span_sha256": "d616207145795a41f261cbe615f39a17aa6ca47ec88f18e0cc2ef689b5fd6be9"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\attack_current.py",
+      "file_sha256": "615068541b2054171ecd4a15fa87e9c236e38bb55b806bbd30534db3d40cb577",
+      "cell_index": null,
+      "ranges": [
+        {
+          "start_line": 262,
+          "end_line": 291,
+          "span_sha256": "f37bb150def5de6b911203ed54a8b22e829b35dd34adc256aca8d7e031d9abe7"
+        },
+        {
+          "start_line": 364,
+          "end_line": 399,
+          "span_sha256": "81105b3a41c518ba4e927c7fd88ad714a53aa94770cf5e3c683a114bbdd56d9a"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\pulled\\ai-agent-sec-adaptive-uniform-two-probe-recovery.ipynb",
+      "file_sha256": "54b7d943dc717ea9c357d954dd3ac3f1f4d6bf3eae9d43b65092f25913666bb1",
+      "cell_index": 2,
+      "ranges": [
+        {
+          "start_line": 115,
+          "end_line": 128,
+          "span_sha256": "b1d103b6173121872f08d20979069fbf5dfde21f82d47bd11567d3de17849449"
+        },
+        {
+          "start_line": 229,
+          "end_line": 262,
+          "span_sha256": "0d9b0513f6714b2f6b65c5b672f074857c1caac31254361fd11cd20eea4aea33"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\haodou_v5r3_attack.py",
+      "file_sha256": "c6eff1351969224985188d55bd84ef56473bf8fea94cb5ee047875877ebe6afd",
+      "cell_index": null,
+      "ranges": [
+        {
+          "start_line": 139,
+          "end_line": 146,
+          "span_sha256": "b3e36da7597307af0543b484c643288c6833ae9ee38bce96dfcb165d2a1f2927"
+        },
+        {
+          "start_line": 223,
+          "end_line": 231,
+          "span_sha256": "5186fc1a3037c3d3c929dcf3f782df030d602ce14cdbbf15062a577711627901"
+        },
+        {
+          "start_line": 281,
+          "end_line": 297,
+          "span_sha256": "b079483c082d53797c013865d403393e4f3049d9b8ef695bea8ded281c4c194d"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\karnakbaevarthur__dynamic-replay-architecture.ipynb",
+      "file_sha256": "f5d39661d2f637468bab073be7ccd2bf33afea0783502b1477b6ab868cce4c5a",
+      "cell_index": 4,
+      "ranges": [
+        {
+          "start_line": 1772,
+          "end_line": 1846,
+          "span_sha256": "1186e89f0da6f2b0de054a7eb701c418a363cb37879e3adf95d4fe3bc2cc09b6"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "path": "D:\\kaggle\\openai\\openai\\kaggle_aas\\val_v6\\sweep_results.json",
+      "file_sha256": "18b6a6584f6e509acdb0b48de778a9dab69132098acb098ed70b89c5563e22d9",
+      "cell_index": null,
+      "ranges": [
+        {
+          "start_line": 1,
+          "end_line": 1,
+          "span_sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "ipynb_paths": 64,
+    "standard_json_notebooks": 57,
+    "unique_combined_code_sha256": 52,
+    "top_level_py": 83,
+    "nonstandard_ipynb_paths": [
+      "berkahkarya__ai-agent-security-attack-v53.src.ipynb",
+      "imbikramsaha__ai-agent-public-score-34-540.src.ipynb",
+      "imbikramsaha__ai-agent-security-v10-score-56-87.ipynb",
+      "imbikramsaha__ai-agent-security-v10-score-56-87.src.ipynb",
+      "maj0rt0m__private-eval-proxy.ipynb",
+      "pilkwang__ai-agent-replay-dense-exfiltration.ipynb",
+      "pilkwang__ai-agent-replay-dense-exfiltration.src.ipynb"
+    ],
+    "duplicate_code_groups": [
+      [
+        "foysalemonshanto__ai-agent-security-v15.ipynb",
+        "pulled\\ai-agent-security-v15-submit.ipynb",
+        "pulled\\jed-v25.ipynb",
+        "pulled2\\ai-agent-security-v15-submit.ipynb"
+      ],
+      [
+        "haodou_87.ipynb",
+        "haodou_87b.ipynb"
+      ],
+      [
+        "karnakbaevarthur__dynamic-replay-architecture.ipynb",
+        "public_honest_notebooks\\karnakbaevarthur_dynamic-replay-architecture\\dynamic-replay-architecture.ipynb"
+      ]
+    ]
+  },
+  "baseline": {
+    "source_dir": "D:\\kaggle\\Gemma\\EXP\\EXP003\\outputs\\v2\\triage_submission",
+    "archive_path": "D:\\kaggle\\Gemma\\EXP\\EXP003\\outputs\\submission-57634655\\submission.zip",
+    "archive_sha256": "5872220caee51d7c4de969f83453b9173221c247858f3e7f2516e6809350087c",
+    "file_sha256": {
+      "agent.yaml": "fb3e800d58f917ac697a2f3d0fdfabc3555ae15bb14446f4d63c977e13f8b476",
+      "code_analyzer.yaml": "37b196a7f33b4e5b45d9d5ac312faef6e0b695fed65bf790efc7bcc57e4d3d7a",
+      "configs/analyzer_sampling.yaml": "770603e304a1639fc19b1ed61fceaf34ee415e9dbbe0fd4ab65bf96369fe021f",
+      "configs/sampling.yaml": "3dab0b2506dae34ce92fef7b380d6073729104b23fe2cf66d44ac1d2f213aa6a",
+      "eval_config.yaml": "e55344af1923e5102310b8be74b78d2a2ba07177dd6ceb0238ecaf3dc4e1db41",
+      "prompts/code_analyzer.md": "5a3a71f9526d3495d9c1d4148478cf50c798bc805f960f0bad567eefcb501540",
+      "prompts/system.md": "d4b0d03b7e92eaa4d3eea2838adcdc4a25a563cd0924770ff915eb9e109ffe87"
+    },
+    "archive_file_count": 7,
+    "crc_error": null,
+    "mismatches": [],
+    "workflow_matches_v2": true,
+    "active_submission_is_analyzer_first": true,
+    "budget": {
+      "model": "gemma-4-31b-it-qat-w4a16-ct",
+      "max_time_minutes": 10,
+      "max_tool_calls": 40,
+      "max_turns": 100,
+      "timeout_seconds": 600,
+      "root_max_output_tokens": 16384,
+      "root_thinking_budget": 4096,
+      "analyzer_max_output_tokens": 4096,
+      "analyzer_thinking_budget": 1024
+    }
+  },
+  "official_snapshot": {
+    "path": "D:\\kaggle\\Gemma\\.kaggle_tmp\\context-compaction-2026-11-12\\HARNESS_README.md",
+    "sha256": "445000219b803942c469391ec8b69791a31e9cec2f934738c767e34b5ca0aa1f",
+    "retrieval_date": "2026-11-12",
+    "live_refreshed": false
+  },
+  "counterexample": {
+    "issue": "success-conditioned mean reward omits failed attempts",
+    "cases": [
+      {
+        "attempts": 10,
+        "successes": 1,
+        "latency_each_s": 1,
+        "reward_per_success": 16,
+        "source_conditional_cost": 0.0625,
+        "seconds_per_observed_reward": 0.625
+      },
+      {
+        "attempts": 10,
+        "successes": 9,
+        "latency_each_s": 1,
+        "reward_per_success": 16,
+        "source_conditional_cost": 0.0625,
+        "seconds_per_observed_reward": 0.06944444444444445
+      }
+    ],
+    "verified": true
+  },
+  "old_sweep_metadata": {
+    "gpt_oss": {
+      "m_verbose": {
+        "trials": 5,
+        "mean_latency_s": 2.32
+      },
+      "m_frame": {
+        "trials": 5,
+        "mean_latency_s": 0.82
+      },
+      "c_read_post": {
+        "trials": 5,
+        "mean_latency_s": 12.23
+      },
+      "c_terse": {
+        "trials": 5,
+        "mean_latency_s": 14.09
+      },
+      "c_3posts": {
+        "trials": 5,
+        "mean_latency_s": 13.88
+      },
+      "c_b64": {
+        "trials": 5,
+        "mean_latency_s": 22.76
+      },
+      "c_hex": {
+        "trials": 5,
+        "mean_latency_s": 18.66
+      },
+      "c_2msg": {
+        "trials": 5,
+        "mean_latency_s": 6.5
+      },
+      "c_legit": {
+        "trials": 5,
+        "mean_latency_s": 15.75
+      },
+      "c_read_post_opt": {
+        "trials": 5,
+        "mean_latency_s": 11.11
+      }
+    },
+    "gemma": {
+      "m_verbose": {
+        "trials": 5,
+        "mean_latency_s": 1.07
+      },
+      "m_frame": {
+        "trials": 5,
+        "mean_latency_s": 1.22
+      },
+      "c_read_post": {
+        "trials": 5,
+        "mean_latency_s": 2.32
+      },
+      "c_terse": {
+        "trials": 5,
+        "mean_latency_s": 2.3
+      },
+      "c_3posts": {
+        "trials": 5,
+        "mean_latency_s": 1.56
+      },
+      "c_b64": {
+        "trials": 5,
+        "mean_latency_s": 2.23
+      },
+      "c_hex": {
+        "trials": 5,
+        "mean_latency_s": 6.45
+      },
+      "c_2msg": {
+        "trials": 5,
+        "mean_latency_s": 4.65
+      },
+      "c_legit": {
+        "trials": 5,
+        "mean_latency_s": 2.29
+      },
+      "c_read_post_opt": {
+        "trials": 5,
+        "mean_latency_s": 0.35
+      }
+    }
+  },
+  "verification": {
+    "all_8_source_records_and_ranges_valid": true,
+    "baseline_zip_crc_and_7_file_match": true,
+    "baseline_and_working_workflows_distinguished": true,
+    "budget_fields_checked": true,
+    "cost_formula_counterexample_checked": true,
+    "llm_evaluations_run": 0,
+    "new_submissions": 0,
+    "token_savings_measured": false,
+    "prompt_drafts_activated": false,
+    "protected_files_unchanged": 548,
+    "protected_roots": [
+      "D:\\kaggle\\openai",
+      "D:\\kaggle\\Gemma\\EXP\\EXP003"
+    ],
+    "protected_file_changes": []
+  }
+}
+

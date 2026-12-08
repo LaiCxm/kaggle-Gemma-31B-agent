@@ -1,0 +1,17 @@
+{
+  "id": "laicxm/gemma-4-native-31b-prompt-only-baseline",
+  "title": "Gemma 4 Native 31B Prompt Only Baseline",
+  "code_file": "native_31b_baseline.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": []
+}

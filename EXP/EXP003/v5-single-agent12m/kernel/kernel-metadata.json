@@ -1,0 +1,17 @@
+{
+  "id": "laicxm/exp003-v5-single-agent-12m",
+  "title": "EXP003 V5 Single Agent 12m",
+  "code_file": "single_agent_submission.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "laicxm/exp003-v9-self-triage-10m",
+  "title": "EXP003 V9 Self Triage 10m",
+  "code_file": "self_triage_submission.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": []
+}

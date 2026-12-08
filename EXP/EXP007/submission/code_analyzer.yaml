@@ -1,0 +1,10 @@
+name: code_analyzer_agent
+description: Read-only code analysis to locate relevant files, symbols, tests, and likely root causes.
+model: gemma-4-e4b-it-qat-w4a16-ct
+instruction: !include prompts/code_analyzer.md
+tools:
+  - read_file
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+generate_content_config: !include configs/analyzer_sampling.yaml

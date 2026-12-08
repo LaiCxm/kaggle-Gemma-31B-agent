@@ -1,0 +1,15 @@
+name: native_31b_with_triage
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - get_status
+  - report_triage
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  - agent_tool:
+      config_path: code_analyzer.yaml
+      skip_summarization: true
+generate_content_config: !include configs/sampling.yaml

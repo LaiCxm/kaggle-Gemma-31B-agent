@@ -1,0 +1,17 @@
+{
+  "id": "laicxm/exp005-qwen-public-trajectory-generation",
+  "title": "EXP005 Qwen Public Trajectory Generation",
+  "code_file": "qwen_swe_trajectory_generation.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "session_timeout_seconds": 43200,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "dataset_sources": [],
+  "model_sources": [],
+  "competition_sources": ["gemma-4-developer-agent"],
+  "kernel_sources": []
+}

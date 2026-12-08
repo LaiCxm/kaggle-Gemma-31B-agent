@@ -1,0 +1,26 @@
+{
+  "id": "laicxm/exp012-31b-lora-heldout-eight-evaluation",
+  "title": "EXP012 31B LoRA Heldout Eight Evaluation",
+  "code_file": "run_exp012.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "machine_shape": "NvidiaL4",
+  "session_timeout_seconds": 43200,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "dataset_sources": [
+    "metric/gemma-4-developer-agent-wheelhouse"
+  ],
+  "model_sources": [
+    "google/gemma-4/Transformers/gemma-4-31b-it-qat-q4_0-unquantized/2"
+  ],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "kernel_sources": [
+    "laicxm/exp011-31b-easy13-lora-5ep/1"
+  ]
+}

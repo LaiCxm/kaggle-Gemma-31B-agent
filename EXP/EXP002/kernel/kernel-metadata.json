@@ -1,0 +1,15 @@
+{
+  "id": "laicxm/gemma-4-31b-code-analyzer-agenttool",
+  "title": "Gemma 4 31B Code Analyzer AgentTool",
+  "code_file": "code_analyzer_submission.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_internet": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": ["gemma-4-developer-agent"],
+  "model_sources": []
+}
